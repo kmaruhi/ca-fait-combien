@@ -1,0 +1,139 @@
+{
+  "_lisez_moi": "Liste des pays. Pour ajouter un pays, copiez un bloc { ... } et changez les valeurs. 'taux_secours' = combien de francs XPF pour 1 unité de la devise (utilisé seulement sans connexion). 'prix' = fourchette [minimum, maximum] d'un prix normal, en devise locale. Les prix sont indicatifs.",
+
+  "categories": [
+    { "id": "repas_rue",   "nom": "Repas de rue",              "emoji": "🍜" },
+    { "id": "restaurant",  "nom": "Repas au restaurant",       "emoji": "🍽️" },
+    { "id": "biere",       "nom": "Bière (bar)",               "emoji": "🍺" },
+    { "id": "cafe",        "nom": "Café",                      "emoji": "☕" },
+    { "id": "eau",         "nom": "Bouteille d'eau 1,5 L",     "emoji": "💧" },
+    { "id": "jus",         "nom": "Jus / noix de coco",        "emoji": "🥥" },
+    { "id": "taxi",        "nom": "Taxi / tuk-tuk (5 km)",     "emoji": "🛺" },
+    { "id": "massage",     "nom": "Massage 1 heure",           "emoji": "💆" },
+    { "id": "hotel",       "nom": "Nuit d'hôtel (moyen)",      "emoji": "🏨" }
+  ],
+
+  "pays": [
+    {
+      "id": "thailande",
+      "nom": "Thaïlande",
+      "drapeau": "🇹🇭",
+      "devises": [
+        {
+          "code": "THB", "symbole": "฿", "nom": "baht",
+          "taux_secours": 3.17,
+          "prix": {
+            "repas_rue": [50, 100], "restaurant": [150, 400], "biere": [80, 150],
+            "cafe": [50, 90], "eau": [15, 25], "jus": [30, 60],
+            "taxi": [80, 150], "massage": [250, 450], "hotel": [800, 2000]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vietnam",
+      "nom": "Vietnam",
+      "drapeau": "🇻🇳",
+      "devises": [
+        {
+          "code": "VND", "symbole": "₫", "nom": "dong",
+          "taux_secours": 0.0039,
+          "prix": {
+            "repas_rue": [35000, 70000], "restaurant": [100000, 250000], "biere": [20000, 50000],
+            "cafe": [20000, 50000], "eau": [8000, 15000], "jus": [20000, 40000],
+            "taxi": [50000, 100000], "massage": [200000, 450000], "hotel": [400000, 1000000]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cambodge",
+      "nom": "Cambodge",
+      "drapeau": "🇰🇭",
+      "devises": [
+        {
+          "code": "USD", "symbole": "$", "nom": "dollar US",
+          "taux_secours": 103,
+          "prix": {
+            "repas_rue": [1.5, 3], "restaurant": [5, 12], "biere": [1, 2.5],
+            "cafe": [1.5, 3], "eau": [0.5, 1], "jus": [1, 2],
+            "taxi": [2, 4], "massage": [6, 12], "hotel": [15, 40]
+          }
+        },
+        {
+          "code": "KHR", "symbole": "៛", "nom": "riel",
+          "taux_secours": 0.0257,
+          "prix": {
+            "repas_rue": [6000, 12000], "restaurant": [20000, 48000], "biere": [4000, 10000],
+            "cafe": [6000, 12000], "eau": [2000, 4000], "jus": [4000, 8000],
+            "taxi": [8000, 16000], "massage": [24000, 48000], "hotel": [60000, 160000]
+          }
+        }
+      ]
+    },
+    {
+      "id": "laos",
+      "nom": "Laos",
+      "drapeau": "🇱🇦",
+      "devises": [
+        {
+          "code": "LAK", "symbole": "₭", "nom": "kip",
+          "taux_secours": 0.0047,
+          "prix": {
+            "repas_rue": [25000, 50000], "restaurant": [70000, 180000], "biere": [15000, 30000],
+            "cafe": [15000, 35000], "eau": [5000, 10000], "jus": [10000, 25000],
+            "taxi": [30000, 60000], "massage": [80000, 150000], "hotel": [250000, 700000]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bali",
+      "nom": "Bali (Indonésie)",
+      "drapeau": "🇮🇩",
+      "devises": [
+        {
+          "code": "IDR", "symbole": "Rp", "nom": "roupie",
+          "taux_secours": 0.0062,
+          "prix": {
+            "repas_rue": [20000, 50000], "restaurant": [80000, 250000], "biere": [30000, 60000],
+            "cafe": [20000, 45000], "eau": [5000, 10000], "jus": [15000, 35000],
+            "taxi": [25000, 60000], "massage": [100000, 250000], "hotel": [350000, 1000000]
+          }
+        }
+      ]
+    },
+    {
+      "id": "malaisie",
+      "nom": "Malaisie",
+      "drapeau": "🇲🇾",
+      "devises": [
+        {
+          "code": "MYR", "symbole": "RM", "nom": "ringgit",
+          "taux_secours": 24.5,
+          "prix": {
+            "repas_rue": [8, 15], "restaurant": [25, 60], "biere": [15, 30],
+            "cafe": [5, 15], "eau": [2, 3.5], "jus": [5, 10],
+            "taxi": [10, 20], "massage": [60, 120], "hotel": [120, 300]
+          }
+        }
+      ]
+    },
+    {
+      "id": "japon",
+      "nom": "Japon",
+      "drapeau": "🇯🇵",
+      "devises": [
+        {
+          "code": "JPY", "symbole": "¥", "nom": "yen",
+          "taux_secours": 0.66,
+          "prix": {
+            "repas_rue": [500, 1100], "restaurant": [1500, 4000], "biere": [500, 800],
+            "cafe": [300, 600], "eau": [100, 160], "jus": [150, 300],
+            "taxi": [1800, 2800], "massage": [4000, 8000], "hotel": [8000, 18000]
+          }
+        }
+      ]
+    }
+  ]
+}

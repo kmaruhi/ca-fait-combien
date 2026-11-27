@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- Réglages de base de la page -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ça fait combien ? – TropiKonnect</title>
+  <meta name="description" content="Convertissez les prix d'Asie en francs pacifique (XPF) et vérifiez si un prix est correct.">
+
+  <!-- Pour que le site s'installe comme une application (PWA) -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0B6E8A">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Ça fait combien ?">
+
+  <!-- Notre feuille de style -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="entete">
+    <div class="marque">
+      <img src="icons/icon.svg" alt="" class="logo" width="40" height="40">
+      <div>
+        <h1>Ça fait combien ?</h1>
+        <p class="sous-titre">par TropiKonnect</p>
+      </div>
+    </div>
+    <!-- Ce bouton n'apparaît que si le téléphone propose l'installation -->
+    <button id="bouton-installer" class="bouton-installer" hidden>Installer</button>
+  </header>
+
+  <!-- ===== CHOIX DU PAYS (commun aux deux écrans) ===== -->
+  <nav class="pays" id="liste-pays" aria-label="Choix du pays">
+    <!-- Les boutons des pays sont ajoutés ici par app.js -->
+  </nav>
+
+  <!-- Bascule dollar / riel : visible seulement pour le Cambodge -->
+  <div class="devises" id="choix-devise" hidden></div>
+
+  <main>
+
+    <!-- ===== ÉCRAN 1 : CONVERTISSEUR ===== -->
+    <section id="ecran-convertir" class="ecran">
+
+      <div class="carte">
+        <!-- Montant à convertir -->
+        <label class="etiquette" for="montant" id="etiquette-depart">Prix en baht</label>
+        <div class="saisie">
+          <span class="symbole" id="symbole-depart">฿</span>
+          <input id="montant" type="text" inputmode="decimal" autocomplete="off"
+                 placeholder="0" aria-describedby="etiquette-depart">
+        </div>
+
+        <!-- Bouton pour inverser le sens : devise → XPF ou XPF → devise -->
+        <button class="inverser" id="bouton-inverser" type="button"
+                aria-label="Inverser le sens de conversion">
+          ⇅ <span id="texte-inverser">XPF → baht</span>
+        </button>
+
+        <!-- Résultat -->
+        <p class="etiquette" id="etiquette-arrivee">En francs pacifique</p>
+        <p class="resultat" id="resultat" aria-live="polite">0 F</p>
+      </div>
+
+      <!-- Petit tableau de repères : quelques montants déjà convertis -->
+      <div class="carte">
+        <h2>Repères rapides</h2>
+        <table class="reperes">
+          <tbody id="tableau-reperes"></tbody>
+        </table>
+      </div>
+
+      <!-- Infos sur le taux de change -->
+      <p class="info-taux">
+        <span id="texte-taux">Chargement des taux…</span>
+        <button class="lien" id="bouton-actualiser" type="button">Actualiser</button>
+      </p>
+    </section>
+
+    <!-- ===== ÉCRAN 2 : EST-CE UN BON PRIX ? ===== -->
+    <section id="ecran-prix" class="ecran" hidden>
+
+      <div class="carte">
+        <h2>Qu'est-ce que vous achetez ?</h2>
+        <div class="categories" id="liste-categories">
+          <!-- Les boutons des catégories sont ajoutés par app.js -->
+        </div>
+      </div>
+
+      <div class="carte">
+        <label class="etiquette" for="prix-demande" id="etiquette-prix">Prix demandé en baht</label>
+        <div class="saisie">
+          <span class="symbole" id="symbole-prix">฿</span>
+          <input id="prix-demande" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+        </div>
+        <p class="sous-resultat" id="prix-en-xpf"></p>
+      </div>
+
+      <!-- Le verdict : vert, jaune ou rouge -->
+      <div class="carte verdict" id="verdict" hidden>
+        <p class="verdict-titre" id="verdict-titre"></p>
+        <p class="verdict-texte" id="verdict-texte"></p>
+        <!-- Jauge visuelle : la zone verte = prix normal -->
+        <div class="jauge" aria-hidden="true">
+          <div class="jauge-zone" id="jauge-zone"></div>
+          <div class="jauge-curseur" id="jauge-curseur"></div>
+        </div>
+        <p class="fourchette" id="fourchette"></p>
+      </div>
+
+      <p class="avertissement">
+        Les prix normaux sont donnés à titre indicatif. Ils changent selon la ville,
+        le quartier et la saison.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- ===== BARRE D'ONGLETS EN BAS ===== -->
+  <nav class="onglets" aria-label="Écrans">
+    <button class="onglet actif" data-ecran="ecran-convertir" type="button">
+      <span class="onglet-icone" aria-hidden="true">💱</span> Convertir
+    </button>
+    <button class="onglet" data-ecran="ecran-prix" type="button">
+      <span class="onglet-icone" aria-hidden="true">🏷️</span> Bon prix ?
+    </button>
+  </nav>
+
+  <!-- Notre programme JavaScript -->
+  <script src="js/app.js"></script>
+</body>
+</html>
